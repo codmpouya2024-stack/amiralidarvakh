@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOSISTAN • Card Arena</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
+:root{--gold:#ffd36b;--ink:#13221e;--felt:#145b45;--cream:#fff2d5}
+*{box-sizing:border-box}body{margin:0;color:#fff;font-family:Vazirmatn,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% 0%,#285b68,#101b2d 65%,#080e18);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:28px 28px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;gap:12px;flex-wrap:wrap}
+.logo{font-size:clamp(26px,4vw,42px);font-weight:900;letter-spacing:1px;color:var(--gold);text-shadow:0 4px 0 #70431b,0 0 24px #ffbd4c66}
+.pill{border:1px solid #ffffff35;background:#ffffff12;border-radius:999px;padding:8px 14px;color:#f9e9c9}
+main{width:min(1100px,94%);margin:auto}.screen{display:none;animation:rise .45s ease}.screen.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.panel{background:linear-gradient(145deg,#ffffff17,#ffffff08);border:1px solid #ffffff25;border-radius:24px;padding:clamp(18px,3vw,30px);box-shadow:0 25px 70px #0006;backdrop-filter:blur(12px);margin:18px 0}
+.hero{text-align:center;padding:48px 20px}.hero h1{font-size:clamp(32px,6vw,62px);margin:0;color:#ffe3a0;text-shadow:0 5px 0 #6a3c20}.hero p{color:#e8e1d1;font-size:17px;line-height:2}
+button{font:800 15px Vazirmatn,Tahoma;cursor:pointer;border:0;border-radius:14px;padding:12px 20px;color:#38230d;background:linear-gradient(180deg,#ffe7a2,#e8a83d);box-shadow:0 5px 0 #986020,0 12px 24px #0004;transition:.18s}button:hover{transform:translateY(-3px);filter:brightness(1.08)}button:active{transform:translateY(2px);box-shadow:0 2px 0 #986020}
+button.secondary{background:linear-gradient(#e9f6ff,#a9d7e8);box-shadow:0 5px 0 #39768a;color:#12303b}button.ghost{background:#ffffff16;color:white;box-shadow:none;border:1px solid #ffffff35}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.table-wrap{padding:14px;background:linear-gradient(135deg,#6b3c1d,#2a170e 35%,#8b5529);border-radius:32px;box-shadow:0 28px 60px #0009,inset 0 2px 5px #ffffff80}
+.table{position:relative;min-height:510px;border-radius:24px;overflow:hidden;padding:22px;background:radial-gradient(ellipse,#247b5c,#0b3b30 72%);border:8px solid #4a2b17;box-shadow:inset 0 0 50px #001c16}
+.table:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(5deg,transparent 0 9px,#b2e4c1 10px,transparent 11px 19px)}
+.seat{display:flex;align-items:center;justify-content:center;gap:12px;position:relative;z-index:1}.avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,#ffe5a0,#bd7431);border:3px solid #fff0c1;box-shadow:0 6px 15px #0018}
+.seat strong{font-size:17px}.seat small{display:block;color:#d8e9d9}.opponent{margin-bottom:18px}.player{margin-top:18px}
+.play-zone{display:flex;align-items:center;justify-content:center;gap:18px;min-height:210px;position:relative;z-index:1;flex-wrap:wrap}
+.played{width:130px;height:178px;border-radius:14px;background:linear-gradient(145deg,#fff7df,#e6d0a1);color:#392819;box-shadow:0 12px 24px #0019;border:5px solid #fff0c7;display:flex;flex-direction:column;justify-content:space-between;padding:12px;transform:rotate(-3deg);animation:deal .4s ease}.played.ai{transform:rotate(3deg)}@keyframes deal{from{opacity:0;transform:translateY(-35px) scale(.8)}to{opacity:1}}
+.played .emoji{font-size:44px;text-align:center}.played b{font-size:17px}.vs{font-weight:900;color:#ffe4a2;font-size:24px;text-shadow:0 3px 8px #000}
+.hand{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+.card{width:clamp(90px,14vw,125px);height:155px;border-radius:13px;background:linear-gradient(145deg,#fff9e9,#dfc99d);color:#3a2919;border:4px solid #fff0c6;box-shadow:0 9px 0 #87633b,0 15px 20px #0019;display:flex;flex-direction:column;justify-content:space-between;padding:9px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:-60% -20%;background:linear-gradient(110deg,transparent 40%,#fff9 50%,transparent 60%);transform:translateX(-100%);transition:.5s}.card:hover:before{transform:translateX(100%)}
+.card:hover{transform:translateY(-14px) rotate(-2deg)}.card.selected{outline:4px solid #ffe08a;transform:translateY(-18px);box-shadow:0 9px 0 #87633b,0 0 30px #ffdb70}
+.card .top{display:flex;justify-content:space-between;font-weight:900}.card .symbol{text-align:center;font-size:42px;filter:drop-shadow(0 4px 2px #0002)}.card .name{text-align:center;font-weight:900;font-size:13px}.card .power{text-align:left;font-weight:900;color:#a24c1c}
+.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0}.hud span{background:#071e19aa;border:1px solid #ffffff2b;border-radius:12px;padding:9px 13px}
+.message{text-align:center;min-height:34px;color:#ffe6a5;font-weight:800;margin:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.mini{background:#071e1980;border:1px solid #ffffff25;border-radius:16px;padding:16px}.mini h3{margin:0 0 8px;color:#ffdc8c}.muted{color:#d6d9d4;line-height:1.9}
+footer{text-align:center;padding:24px;color:#aab7ad;font-size:12px}
+@media(max-width:600px){.table{padding:12px;min-height:480px}.played{width:108px;height:150px}.card{height:137px}.seat{justify-content:flex-start}.table-wrap{padding:8px}}
+</style></head><body>
+<header><div class="logo">SOSISTAN</div><div class="pill">CARD ARENA • نسخه سبک و سریع</div></header>
+<main>
+<section id="home" class="screen active"><div class="panel hero"><div style="font-size:68px">♠️ 🃏 ♥️</div><h1>نبرد بزرگ سوسیستان</h1><p>با برد این دست پادشاه سوسیستان یعنی امیرعلی درواخ رو خوشحال کن.<br>کارت انتخاب کن، قدرتت رو رو کن و پنج راند رقابت کن!</p><div class="actions"><button onclick="startGame()">شروع بازی</button><button class="secondary" onclick="show('guide')">آموزش بازی</button></div></div><div class="grid"><div class="mini"><h3>🎴 کارت‌های ویژه</h3><p class="muted">هر کارت قدرت مخصوص خودش را دارد. کارت قوی‌تر برنده راند می‌شود.</p></div><div class="mini"><h3>🤖 حریف هوشمند</h3><p class="muted">هوش مصنوعی با توجه به سختی انتخاب‌های متفاوتی دارد.</p></div><div class="mini"><h3>🏆 پنج راند</h3><p class="muted">برای پیروزی باید راندهای بیشتری از حریف ببری.</p></div></div></section>
+<section id="guide" class="screen"><div class="panel"><h2>📜 راهنمای بازی</h2><p class="muted">۱. در هر نوبت یکی از کارت‌های دستت را انتخاب کن.<br>۲. حریف هم مخفیانه کارت خودش را انتخاب می‌کند.<br>۳. قدرت دو کارت مقایسه می‌شود؛ کارت قوی‌تر یک امتیاز راند می‌گیرد.<br>۴. بعد از پنج راند، هرکس راند بیشتری برده باشد برنده مسابقه است.<br>۵. اگر امتیازها برابر شوند، بازی مساوی تمام می‌شود.</p><button onclick="show('home')">بازگشت</button></div></section>
+<section id="game" class="screen"><div class="hud"><span>🏆 تو: <b id="ps">0</b></span><span>🤖 حریف: <b id="as">0</b></span><span>راند: <b id="round">1 / 5</b></span><span>🃏 کارت‌های باقی‌مانده: <b id="left">5</b></span></div>
+<div class="table-wrap"><div class="table"><div class="seat opponent"><div class="avatar">🌭</div><div><strong>امیرعلی درواخ</strong><small>پادشاه سوسیستان • حریف</small></div></div><div class="play-zone" id="playzone"><div class="muted">کارتت را از پایین انتخاب کن!</div></div><div class="message" id="msg">منتظر انتخاب تو...</div><div class="seat player"><div class="avatar">🧑‍🚀</div><div><strong>بازیکن</strong><small>فرمانده سوسیستان</small></div></div><div class="hand" id="hand"></div></div></div>
+<div class="actions"><button class="secondary" onclick="drawCard()">🎁 کارت جایزه</button><button class="ghost" onclick="show('home')">خروج از بازی</button></div></section>
+<section id="result" class="screen"><div class="panel hero"><div id="resulticon" style="font-size:70px">🏆</div><h1 id="resulttitle">نتیجه بازی</h1><p id="resulttext"></p><div class="actions"><button onclick="startGame()">بازی دوباره</button><button class="secondary" onclick="show('home')">منوی اصلی</button></div></div></section>
+</main><footer>ساخته‌شده برای نبردهای افسانه‌ای سوسیستان</footer>
+<script>
+const deck=[
+{name:'سوسیس آتشی',emoji:'🔥',power:9,desc:'شعله افسانه‌ای'},
+{name:'سوسیس یخی',emoji:'❄️',power:7,desc:'یخبندان شمال'},
+{name:'سوسیس رعد',emoji:'⚡',power:10,desc:'ضربه آسمانی'},
+{name:'سوسیس شاهی',emoji:'👑',power:8,desc:'فرمان پادشاه'},
+{name:'سوسیس فضایی',emoji:'🛸',power:6,desc:'راز کهکشان'},
+{name:'سوسیس نینجا',emoji:'🥷',power:7,desc:'ضربه سایه'},
+{name:'سوسیس اژدها',emoji:'🐉',power:10,desc:'قدرت باستانی'},
+{name:'سوسیس جادویی',emoji:'🪄',power:8,desc:'جادوی کهن'},
+{name:'سوسیس غول',emoji:'💪',power:9,desc:'قدرت بی‌پایان'},
+{name:'سوسیس طلایی',emoji:'🌟',power:6,desc:'درخشش طلایی'},
+{name:'سوسیس دزد دریایی',emoji:'🏴‍☠️',power:5,desc:'کاپیتان دریا'},
+{name:'سوسیس رباتی',emoji:'🤖',power:8,desc:'فناوری آینده'}
+];
+let hand=[],aiHand=[],round=0,pScore=0,aScore=0,locked=false,bonus=0;
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startGame(){hand=shuffle(deck).slice(0,5);aiHand=shuffle(deck).slice(0,5);round=0;pScore=0;aScore=0;bonus=0;locked=false;show('game');update();renderHand();document.getElementById('playzone').innerHTML='<div class="muted">کارتت را از پایین انتخاب کن!</div>';say('اولین کارتت را انتخاب کن.')}
+function update(){document.getElementById('ps').textContent=pScore;document.getElementById('as').textContent=aScore;document.getElementById('round').textContent=Math.min(round+1,5)+' / 5';document.getElementById('left').textContent=hand.length}
+function renderHand(){let h=document.getElementById('hand');h.innerHTML='';hand.forEach((c,i)=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<div class="top"><span>✦</span><span>${c.power}</span></div><div class="symbol">${c.emoji}</div><div class="name">${c.name}</div><div class="power">${c.desc}</div>`;d.onclick=()=>play(i);h.appendChild(d)})}
+function say(t){document.getElementById('msg').textContent=t}
+function play(i){if(locked||round>=5)return;locked=true;let p=hand.splice(i,1)[0];let ai=aiHand.splice(Math.floor(Math.random()*aiHand.length),1)[0];if(Math.random()<.35){let best=aiHand.reduce((a,b)=>a.power>b.power?a:b,ai);if(best&&best.power>ai.power){ai=best;aiHand=aiHand.filter(x=>x!==best)}}let pp=p.power+(bonus?2:0);bonus=0;if(pp>ai.power)pScore++;else if(pp<ai.power)aScore++;round++;document.getElementById('playzone').innerHTML=`<div class="played ai"><b>کارت حریف</b><div class="emoji">${ai.emoji}</div><b>${ai.name}</b><strong>قدرت ${ai.power}</strong></div><div class="vs">VS</div><div class="played"><b>کارت تو</b><div class="emoji">${p.emoji}</div><b>${p.name}</b><strong>قدرت ${pp}</strong></div>`;let outcome=pp>ai.power?'این راند را بردی! 🎉':pp<ai.power?'این راند را حریف برد.':'این راند مساوی شد!';say(outcome);update();renderHand();setTimeout(()=>{if(round>=5)finish();else{locked=false;say(outcome+' راند بعدی: کارتت را انتخاب کن.')}},1100)}
+function drawCard(){if(locked||round>=5)return;if(bonus){say('قدرت جایزه قبلی هنوز استفاده نشده!');return}bonus=1;say('✨ کارت جایزه فعال شد؛ قدرت کارت بعدی تو ۲ واحد بیشتر است!')}
+function finish(){show('result');let t=pScore>aScore?'تو قهرمان سوسیستان شدی!':pScore<aScore?'این بار پادشاه سوسیستان پیروز شد!':'مسابقه مساوی شد!';document.getElementById('resulttitle').textContent=t;document.getElementById('resulttext').textContent=`نتیجه نهایی: تو ${pScore} - ${aScore} حریف. ${pScore>aScore?'امیرعلی درواخ از پیروزی تو خوشحال شد!':'برای انتقام آماده شو و دوباره بازی کن!'}`}
+</script></body></html>
